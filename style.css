@@ -445,3 +445,31 @@ h2 .icon { width: 1.35em; height: 1.35em; margin-right: 8px; vertical-align: -0.
 @keyframes drift { to { transform: translateX(45px); } }
 @keyframes twinkle { to { opacity: 0.35; } }
 @media (max-width: 540px) { .banner { height: 150px; } }
+
+/* ---------- 14. Phones ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.logo { flex-shrink: 0; border-radius: 14px; box-shadow: var(--shadow-card); }
+.btn, .tab-btn, .day-tile, .habit-item, .site-nav a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 600px) {
+  body {
+    padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  /* All 8 menu icons visible, no sideways swiping */
+  .site-nav { position: static; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: var(--radius-md); overflow: visible; }
+  .site-nav a { flex-direction: column; justify-content: center; gap: 4px; min-height: 58px; padding: 6px 2px; font-size: 0.72rem; border-radius: var(--radius-sm); white-space: normal; text-align: center; line-height: 1.2; }
+  .site-nav .icon { width: 24px; height: 24px; }
+  .card { padding: 16px; scroll-margin-top: 12px; }
+  .calendar-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .day-tile { min-width: 0; padding: 10px 8px; }
+  .day-top { flex-wrap: wrap; }
+  .habit-list, .exercise-grid, .nutrition-cols, .snack-grid { grid-template-columns: 1fr; }
+  .btn { flex: 1 1 100%; min-height: 48px; }
+  .modal-actions .btn { flex: 1; }
+  .tab-btn { min-height: 44px; }
+  h2 { font-size: 1.15rem; }
+}
+/* No lift effects on touch screens, where they can stick after a tap */
+@media (hover: none) {
+  .btn:hover, .day-tile:hover, .exercise-card:hover, .snack-card:hover { transform: none; }
+}
