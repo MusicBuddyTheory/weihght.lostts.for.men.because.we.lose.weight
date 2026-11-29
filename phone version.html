@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>30-Day Fitness & Wellness Challenge</title>
+  <style>
+/* ==========================================================
+   30-Day Fitness & Wellness: style.css
+   Link with: <link rel="stylesheet" href="style.css">
+   ========================================================== */
+
+/* ---------- 1. Theme ---------- */
+:root {
+  color-scheme: dark;
+  --bg-main: #0b1120;
+  --bg-card: rgba(30, 41, 59, 0.78);
+  --bg-card-solid: #1e293b;
+  --bg-card-elevated: #263449;
+  --bg-input: #0f172a;
+  --border-subtle: #334155;
+  --border-hover: #64748b;
+  --text-primary: #f8fafc;
+  --text-secondary: #a8b6cb;
+  --accent: #34d399;
+  --accent-2: #38bdf8;
+  --accent-tint: rgba(52, 211, 153, 0.14);
+  --accent-text: #052e22;
+  --warning-tint: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.4);
+  --warning-text: #fde68a;
+  --danger: #f87171;
+  --danger-tint: rgba(248, 113, 113, 0.14);
+  --figure: #e2e8f0;
+  --figure-far: #64748b;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  --gradient: linear-gradient(100deg, var(--accent), var(--accent-2));
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg-main: #f1f5f9;
+    --bg-card: rgba(255, 255, 255, 0.86);
+    --bg-card-solid: #ffffff;
+    --bg-card-elevated: #f8fafc;
+    --bg-input: #e2e8f0;
+    --border-subtle: #d5dee9;
+    --border-hover: #94a3b8;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent: #047857;
+    --accent-2: #0369a1;
+    --accent-tint: rgba(4, 120, 87, 0.1);
+    --accent-text: #ffffff;
+    --warning-text: #78350f;
+    --danger: #b91c1c;
+    --figure: #1e293b;
+    --figure-far: #94a3b8;
+    --shadow-card: 0 14px 30px -18px rgba(15, 23, 42, 0.25);
+  }
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 24px 16px 64px;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 90% 0%, rgba(52, 211, 153, 0.16), transparent 460px),
+    radial-gradient(circle at 0% 30%, rgba(56, 189, 248, 0.12), transparent 460px);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { max-width: 960px; margin: 0 auto; }
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.1;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2 { font-size: 1.3rem; margin: 0 0 12px; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; color: var(--accent); margin: 18px 0 8px; }
+p { margin: 0 0 12px; }
+a { color: var(--accent-2); }
+.muted, .subtitle, .exercise-cue { color: var(--text-secondary); }
+.subtitle { max-width: 66ch; }
+
+::selection { background: var(--accent); color: var(--accent-text); }
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+
+/* ---------- 3. Header & navigation ---------- */
+.header-wrap { margin-bottom: 16px; }
+
+.badge-pill, .reps-badge, .duration-pill, .stat-chip, .snack-tag {
+  display: inline-block;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.badge-pill {
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 4px 14px;
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.site-nav {
+  position: sticky;
+  top: 8px;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 6px;
+  margin-bottom: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.site-nav a {
+  white-space: nowrap;
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.site-nav a:hover { background: var(--accent-tint); color: var(--accent); }
+
+/* ---------- 4. Cards ---------- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 72px;
+  animation: rise 0.5s ease both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 5. Progress ---------- */
+.progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-chip {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+.stat-chip span { color: var(--accent); }
+
+.progress-track {
+  height: 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gradient);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.busy-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.busy-toggle-info strong, .busy-toggle-info small { display: block; }
+.busy-toggle-info small { color: var(--text-secondary); }
+
+/* Toggle switch */
+.switch { position: relative; width: 52px; height: 28px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; z-index: 1; cursor: pointer; }
+.slider {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border-hover);
+  border-radius: 999px;
+  transition: 0.25s;
+}
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  transition: 0.25s;
+}
+.switch input:checked + .slider { background: var(--accent-tint); border-color: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(24px); background: var(--accent); }
+.switch input:focus-visible + .slider { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+
+/* ---------- 6. Calendar ---------- */
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: 0.84rem; color: var(--text-secondary); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.day-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 84px;
+  padding: 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-card-elevated);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.day-tile:hover { transform: translateY(-3px); border-color: var(--border-hover); box-shadow: var(--shadow-card); }
+.day-tile.done { background: var(--accent-tint); }
+.day-tile.active { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint); }
+.day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.day-num { font-weight: 800; font-size: 0.92rem; }
+.day-check { color: var(--accent); font-size: 0.75rem; font-weight: 800; }
+.day-focus { color: var(--text-secondary); font-size: 0.79rem; line-height: 1.3; margin-top: 6px; }
+
+/* ---------- 7. Day detail ---------- */
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.detail-header h3 { margin: 0; }
+.duration-pill { align-self: flex-start; padding: 6px 14px; background: var(--accent-tint); color: var(--accent); font-size: 0.85rem; }
+
+.plan-steps { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+.plan-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 10px 14px 10px 52px;
+  margin-bottom: 8px;
+  background: var(--bg-card-elevated);
+  border-radius: var(--radius-sm);
+}
+.plan-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.habit-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+.habit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.habit-item:hover { border-color: var(--border-hover); }
+.habit-item.checked { background: var(--accent-tint); border-color: var(--accent); }
+.habit-item input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
+
+/* ---------- 8. Buttons & tabs ---------- */
+.action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.btn, .tab-btn { font-family: inherit; cursor: pointer; transition: transform 0.15s, filter 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.btn { border: 1px solid transparent; border-radius: var(--radius-sm); padding: 12px 20px; font-size: 0.95rem; font-weight: 700; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--gradient); color: var(--accent-text); box-shadow: 0 10px 20px -12px var(--accent); }
+.btn-secondary { background: var(--bg-card-elevated); color: var(--text-primary); border-color: var(--border-subtle); }
+.btn-danger { background: var(--danger-tint); color: var(--danger); border-color: var(--danger); }
+.save-feedback { color: var(--accent); font-weight: 600; font-size: 0.9rem; opacity: 0; transition: opacity 0.25s; }
+.save-feedback.show { opacity: 1; }
+
+.tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-elevated);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.tab-btn:hover { border-color: var(--border-hover); }
+.tab-btn.active { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+
+/* ---------- 9. Exercise cards & diagrams ---------- */
+.exercise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.exercise-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-card); }
+.svg-diagram-box {
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: radial-gradient(circle at 50% 100%, var(--accent-tint), transparent 70%), var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+.svg-diagram-box svg { width: 100%; height: 100%; max-width: 270px; }
+.exercise-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.reps-badge { padding: 3px 10px; background: var(--accent-tint); color: var(--accent); font-size: 0.78rem; white-space: nowrap; }
+.exercise-cue { margin: 0; font-size: 0.87rem; }
+
+/* Two-pose animation: pose A and pose B take turns */
+.pose-a { animation: pose-a 3s infinite; }
+.pose-b { opacity: 0; animation: pose-b 3s infinite; }
+@keyframes pose-a { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pose-b { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- 10. Nutrition & notices ---------- */
+.nutrition-cols, .snack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.info-box, .snack-card {
+  padding: 16px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.info-box h3 { margin-top: 0; }
+.info-box ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; }
+.snack-card { border-top: 4px solid var(--accent); transition: transform 0.2s; }
+.snack-card:hover { transform: translateY(-3px); }
+.snack-card strong { display: block; margin-bottom: 4px; }
+.snack-card p { margin: 0; font-size: 0.86rem; color: var(--text-secondary); }
+.snack-tag { color: var(--accent); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.notice-banner {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background: var(--warning-tint);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-md);
+  color: var(--warning-text);
+  font-size: 0.92rem;
+}
+.notice-banner strong { display: block; }
+.sources { font-size: 0.85rem; color: var(--text-secondary); padding-left: 18px; }
+
+/* ---------- 11. Modal ---------- */
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(6px); }
+.modal-backdrop.open { display: flex; }
+.modal-card { width: 100%; max-width: 400px; padding: 24px; background: var(--bg-card-solid); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); animation: rise 0.25s ease both; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* ---------- 12. Phones, reduced motion, print ---------- */
+@media (max-width: 540px) {
+  body { padding: 14px 12px 40px; }
+  .card { padding: 16px; }
+  .calendar-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Show both positions: start faded, finish solid */
+  .pose-a { opacity: 0.3; }
+  .pose-b { opacity: 1; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .site-nav, .btn, .tab-bar, .busy-toggle-bar, .modal-backdrop { display: none !important; }
+  .card { box-shadow: none; animation: none; break-inside: avoid; }
+}
+
+/* ---------- 13. Icons & illustrations ---------- */
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.brand img { border-radius: 14px; box-shadow: var(--shadow-card); }
+.brand .badge-pill { margin: 0; }
+.icon { width: 1.15em; height: 1.15em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.site-nav a { display: inline-flex; align-items: center; gap: 6px; }
+h2 .icon { width: 1.35em; height: 1.35em; margin-right: 8px; vertical-align: -0.28em; color: var(--accent); }
+.banner { display: block; width: 100%; height: 210px; margin-bottom: 18px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.banner.small { height: 120px; border-radius: var(--radius-md); }
+.snack-art { display: block; width: 56px; height: 56px; margin-bottom: 8px; }
+.float { animation: float 5s ease-in-out infinite alternate; }
+.drift { animation: drift 12s ease-in-out infinite alternate; }
+.twinkle { animation: twinkle 2.5s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(10px); } }
+@keyframes drift { to { transform: translateX(45px); } }
+@keyframes twinkle { to { opacity: 0.35; } }
+@media (max-width: 540px) { .banner { height: 150px; } }
+
+/* ---------- 14. Phones ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.logo { flex-shrink: 0; border-radius: 14px; box-shadow: var(--shadow-card); }
+.btn, .tab-btn, .day-tile, .habit-item, .site-nav a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 600px) {
+  body {
+    padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  /* All 8 menu icons visible, no sideways swiping */
+  .site-nav { position: static; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: var(--radius-md); overflow: visible; }
+  .site-nav a { flex-direction: column; justify-content: center; gap: 4px; min-height: 58px; padding: 6px 2px; font-size: 0.72rem; border-radius: var(--radius-sm); white-space: normal; text-align: center; line-height: 1.2; }
+  .site-nav .icon { width: 24px; height: 24px; }
+  .card { padding: 16px; scroll-margin-top: 12px; }
+  .calendar-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .day-tile { min-width: 0; padding: 10px 8px; }
+  .day-top { flex-wrap: wrap; }
+  .habit-list, .exercise-grid, .nutrition-cols, .snack-grid { grid-template-columns: 1fr; }
+  .btn { flex: 1 1 100%; min-height: 48px; }
+  .modal-actions .btn { flex: 1; }
+  .tab-btn { min-height: 44px; }
+  h2 { font-size: 1.15rem; }
+}
+/* No lift effects on touch screens, where they can stick after a tap */
+@media (hover: none) {
+  .btn:hover, .day-tile:hover, .exercise-card:hover, .snack-card:hover { transform: none; }
+}
+</style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzM0ZDM5OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2JnKSIvPjxwYXRoIGQ9Ik0zMiAzMFYxOSIgc3Ryb2tlPSIjMDY1ZjQ2IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMUMyMCAyMyAxNCAxNyAxNCA5YzEwLTEgMTcgMyAxNyAxMloiIGZpbGw9IiNlY2ZkZjUiLz48cGF0aCBkPSJNMzMgMTljMC04IDctMTIgMTctMTEgMCA5LTYgMTQtMTcgMTFaIiBmaWxsPSIjZmVmMDhhIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSI0MyIgcj0iMTYiIGZpbGw9IiNlY2ZkZjUiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjQxIiByPSIyLjYiIGZpbGw9IiMwZjE3MmEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjQxIiByPSIyLjYiIGZpbGw9IiMwZjE3MmEiLz48cGF0aCBkPSJNMjUgNDhxNyA3IDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+</head>
+<body>
+  <main>
+    <!-- Header -->
+    <header class="header-wrap">
+      <div class="brand"><svg class="logo" width="56" height="56" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#logoBg)"/><path d="M32 30V19" stroke="#065f46" stroke-width="4" stroke-linecap="round"/><path d="M31 21C20 23 14 17 14 9c10-1 17 3 17 12Z" fill="#ecfdf5"/><path d="M33 19c0-8 7-12 17-11 0 9-6 14-17 11Z" fill="#fef08a"/><circle cx="32" cy="43" r="16" fill="#ecfdf5"/><circle cx="26" cy="41" r="2.6" fill="#0f172a"/><circle cx="38" cy="41" r="2.6" fill="#0f172a"/><path d="M25 48q7 7 14 0" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <span class="badge-pill">Teen Wellness &amp; Strength Tracker</span></div>
+      <div>
+        <h1>30-Day Fitness &amp; Wellness</h1>
+        <p class="subtitle">
+          A realistic month of building full-body strength, stamina, balanced nutrition, and restful sleep—designed to fit around a busy school schedule.
+        </p>
+      </div>
+    </header>
+
+    <svg class="banner" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunny park with a runner and a cyclist">
+      <rect width="900" height="220" fill="#7dd3fc"/><circle class="float" cx="760" cy="55" r="30" fill="#fde047"/>
+      <g fill="#fff" class="drift"><ellipse cx="150" cy="48" rx="46" ry="15"/><ellipse cx="178" cy="38" rx="27" ry="17"/><ellipse cx="520" cy="62" rx="40" ry="12"/><ellipse cx="540" cy="53" rx="22" ry="14"/></g>
+      <path d="M0 150Q170 70 370 150T900 120V220H0Z" fill="#6ee7b7"/><path d="M0 175Q250 120 480 178T900 165V220H0Z" fill="#10b981"/>
+      <path d="M0 205Q450 175 900 205V220H0Z" fill="#fde68a"/>
+      <g fill="#047857"><circle cx="70" cy="130" r="25"/><circle cx="830" cy="130" r="30"/><circle cx="102" cy="144" r="17"/></g><path d="M70 140v38M830 145v35M102 150v28" stroke="#78350f" stroke-width="6"/>
+      <g stroke="#0f172a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M312 126l-10 33M302 159l25 12 3 24M302 159l-18 20-28 2M308 135l24 12 18-12M308 135l-26 4-10 18"/></g><circle cx="320" cy="109" r="13" fill="#0f172a"/>
+      <g stroke="#0f172a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="560" cy="176" r="23"/><circle cx="632" cy="176" r="23"/><path d="M560 176l24-33h35l13 33M584 143l15 33h-39M599 176l20-33-2-12h11M578 143h14M583 140l22-30 14 22M601 116l-11 40 12 16"/></g><circle cx="612" cy="97" r="12" fill="#0f172a"/>
+    </svg>
+
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#progress"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Progress</a><a href="#calendar"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a><a href="#detailCard"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Today</a><a href="#plan"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>4-Week Plan</a><a href="#moves"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/></svg>Moves</a><a href="#fuel"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-3-3-8-1-8 4s4 9 6 9c1 0 1-.6 2-.6s1 .6 2 .6c2 0 6-4 6-9s-5-7-8-4ZM12 8c0-3 1-5 4-5"/></svg>Fuel</a><a href="#sleep"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Sleep</a><a href="#safety"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6ZM8.5 12l2.500 2.500 4.500-5"/></svg>Safety</a>
+    </nav>
+
+    <!-- Progress & Busy Day Toggle Card -->
+    <section class="card" id="progress" aria-label="Monthly Progress">
+      <div class="progress-header">
+        <h2 style="margin:0;"><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Monthly Progress</h2>
+        <div class="stats-row">
+          <div class="stat-chip"><span id="completedCount">0</span> / 30 Days Saved</div>
+          <div class="stat-chip">Longest Streak: <span id="streakCount">0</span> Days</div>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBarWrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="busy-toggle-bar">
+        <div class="busy-toggle-info">
+          <strong>Busy School Day Mode (10-Min Quick Routine)</strong>
+          <small>Packed schedule with homework or activities? Switch on for fast 10-minute movement options.</small>
+        </div>
+        <label class="switch" aria-label="Toggle Busy School Day Mode">
+          <input type="checkbox" id="busyModeToggle" onchange="toggleBusyMode(this.checked)" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 30-Day Interactive Calendar -->
+    <section class="card" id="calendar" aria-label="30 Day Calendar">
+      <h2><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Choose Your Day</h2>
+      <div class="calendar-legend">
+        <span class="legend-item"><span class="dot" style="background:var(--accent);"></span> Saved / Completed</span>
+        <span class="legend-item"><span class="dot" style="background:var(--border-hover);"></span> Selected Day</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- Selected Day Detail View -->
+    <section class="card" id="detailCard" aria-live="polite">
+      <div class="detail-header">
+        <div>
+          <h2 id="dayTitle" style="margin-bottom:4px;">Day 1</h2>
+          <h3 id="dayActivity" style="margin:0;">Full-Body Strength</h3>
+        </div>
+        <span class="duration-pill" id="dayDuration">15–20 mins</span>
+      </div>
+
+      <p id="dayDescription"></p>
+      <p class="muted" id="weekFocus"></p>
+      <ol class="plan-steps" id="daySteps"></ol>
+
+      <h3 style="margin-top:16px;">Daily Healthy Habits Checklist</h3>
+      <div class="habit-list" id="habitChecklist"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="saveDay()">Save Today's Progress</button>
+        <button type="button" class="btn btn-secondary" onclick="selectNextDay()">Next Day &rarr;</button>
+        <span class="save-feedback" id="saveFeedback">✓ Saved to your tracker!</span>
+      </div>
+    </section>
+
+    <section class="card" id="plan" aria-label="Four week plan">
+      <h2><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>Your 4-Week Build</h2>
+      <div class="nutrition-cols">
+        <div class="info-box"><h3>Week 1 · Learn (Days 1–7)</h3><p>1 round. Slow reps. Ask a PE teacher, coach, or trained adult to check your form.</p></div>
+        <div class="info-box"><h3>Week 2 · Settle In (Days 8–14)</h3><p>1–2 rounds. Same moves, smoother control.</p></div>
+        <div class="info-box"><h3>Week 3 · Build (Days 15–21)</h3><p>2 rounds. Add 1–2 reps only if every rep still looks clean.</p></div>
+        <div class="info-box"><h3>Week 4+ · Own It (Days 22–30)</h3><p>2 rounds, up to 3 if it feels comfortable. Try a slightly lower incline or a longer pause.</p></div>
+      </div>
+      <p class="muted"><strong>The bigger daily goal:</strong> health guidelines suggest 60 minutes or more of moderate-to-vigorous activity a day for ages 6–17. Walking to class, PE, practice and active hobbies all count. Work up to it gradually. At a moderate effort you can talk but not sing. On at least 3 days a week, include some vigorous activity (only a few words between breaths), such as running, soccer or fast dancing.</p>
+    </section>
+
+    <!-- Moves -->
+    <section class="card" id="moves" aria-label="Visual Strength Guide">
+      <h2><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/></svg>Strength &amp; Movement Form Guide</h2>
+      <p style="color: var(--text-secondary); font-size: 0.92rem;">
+        Focus on smooth, controlled repetitions rather than speed. Strong leg, glute, and core muscles support posture, sports stamina, and overall health.
+      </p>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tabStandard" onclick="setWorkoutTab('standard')">Standard Circuit</button>
+        <button type="button" class="tab-btn" id="tabQuick" onclick="setWorkoutTab('quick')">Busy Day Quick Circuit</button>
+      </div>
+
+      <p id="circuitSummary" style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 12px;">
+        Follow the rounds in your 4-week plan at a comfortable pace, resting 45–60 seconds between exercises.
+      </p>
+
+      <p class="muted">Each picture switches between the start and finish positions. Strength A uses the first four moves, B swaps in lunges and planks, C mixes both.</p>
+      <div class="exercise-grid" id="exerciseGrid">
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Squat: standing, then hips back and down"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><rect x="52" y="102" width="28" height="26" rx="4" fill="none" stroke="var(--border-hover)" stroke-width="3"/><g class="pose-a"><polyline points="107,76 109,100 107,124" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="107,38 113,58 117,74" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,36 100,76" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,76 102,100 100,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,38 106,58 110,74" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="18" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="85,94 119,96 107,124" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="111,63 133,68 155,66" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,61 78,94" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="78,94 112,96 100,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,63 126,68 148,66" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="45" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Bodyweight Squat</strong><span class="reps-badge" data-standard="8–10 reps" data-quick="8 reps">8–10 reps</span></div>
+          <p class="exercise-cue">Sit hips back and down, chest up, knees in line with toes, then push through your whole foot to stand. Use a chair as a depth guide.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Incline push-up: arms straight, then chest lowered to the bench"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><rect x="148" y="84" width="48" height="44" rx="4" fill="none" stroke="var(--border-hover)" stroke-width="3"/><g class="pose-a"><polyline points="105,80 77,101 49,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="145,50 154,66 163,82" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="138,50 98,80" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="98,80 70,101 42,122" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="138,50 147,66 156,82" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="153" cy="39" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="111,89 80,106 49,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="154,68 141,82 163,82" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="147,68 104,89" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,89 73,106 42,122" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="147,68 134,82 156,82" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="57" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Incline Push-Up</strong><span class="reps-badge" data-standard="8–10 reps" data-quick="8 reps">8–10 reps</span></div>
+          <p class="exercise-cue">Hands on a sturdy counter or bench that cannot slide. Keep a straight line from head to heels, lower your chest, then press away.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Glute bridge: hips on the floor, then lifted"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="111,118 141,90 157,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="67,121 87,124 109,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,118 104,118" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,118 134,90 150,123" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,121 80,124 102,124" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="113" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="107,92 149,86 157,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="67,121 87,124 109,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,118 100,92" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,92 142,86 150,123" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,121 80,124 102,124" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="113" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Glute Bridge</strong><span class="reps-badge" data-standard="10–12 reps" data-quick="10 reps">10–12 reps</span></div>
+          <p class="exercise-cue">Lie on your back, knees bent, feet flat. Press through your heels to lift your hips, pause 1 second, lower slowly.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Bird dog: hands and knees, then opposite arm and leg extended"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="92,81 92,120 62,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="142,79 142,101 142,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 85,81" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="85,81 85,120 55,123" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 135,101 135,124" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="152" cy="70" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="92,81 92,120 62,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="130,79 130,101 130,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 85,81" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="85,81 55,80 24,78" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 163,75 192,71" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="152" cy="70" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Bird Dog</strong><span class="reps-badge" data-standard="6 per side" data-quick="5 per side">6 per side</span></div>
+          <p class="exercise-cue">From hands and knees, reach one arm and the opposite leg long. Keep hips level and back flat. Hold 2 seconds, switch.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Reverse lunge: standing, then one foot stepped back"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="117,76 119,100 117,124" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="117,38 119,58 121,74" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="110,36 110,76" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="110,76 112,100 110,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="110,38 112,58 114,74" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="18" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="102,92 88,118 60,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,57 100,76 104,90" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,55 102,92" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="102,92 132,95 130,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,57 108,76 118,88" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="37" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Reverse Lunge</strong><span class="reps-badge" data-standard="6 per side" data-quick="5 per side">6 per side</span></div>
+          <p class="exercise-cue">Step one foot back and lower until both knees bend comfortably, then drive through the front foot. Hold a wall if you wobble.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Plank: from knees, then full plank"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="111,108 91,122 65,108" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="155,97 155,123 177,123" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,97 104,108" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,108 84,122 58,108" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,97 148,123 170,123" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="86" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="107,104 79,112 51,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="155,96 155,123 177,123" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,96 100,104" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,104 72,112 44,122" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,96 148,123 170,123" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="86" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Forearm Plank</strong><span class="reps-badge" data-standard="2 × 15–20 sec" data-quick="1 × 20 sec">2 × 15–20 sec</span></div>
+          <p class="exercise-cue">Elbows under shoulders, body in one line, keep breathing. Drop to your knees if your lower back sags.</p>
+        </article>
+      </div>
+
+      <p style="color: var(--text-secondary); font-size: 0.84rem; margin: 10px 0 0;">
+        <strong>Safety reminder:</strong> Stop immediately if anything feels sharp or painful. Exercises build overall strength and energy—no single move targets fat loss in one spot.
+      </p>
+    </section>
+
+    <!-- Teen Nutrition & 5-Minute Fuel Builder -->
+    <section class="card" id="fuel" aria-label="Nutrition and Quick Fuel">
+      <h2><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-3-3-8-1-8 4s4 9 6 9c1 0 1-.6 2-.6s1 .6 2 .6c2 0 6-4 6-9s-5-7-8-4ZM12 8c0-3 1-5 4-5"/></svg>Balanced Fuel &amp; 5-Minute Teen Snack Ideas</h2>
+      <div class="nutrition-cols">
+        <div class="info-box">
+          <h3>Habits That Support Growth &amp; Energy</h3>
+          <ul>
+            <li>Eat regular meals and after-school snacks when hungry.</li>
+            <li>Pair protein (eggs, chicken, Greek yogurt, beans, fish) with fiber-rich carbs (oats, whole-grain bread, rice, potatoes).</li>
+            <li>Include fruit or vegetables daily for vitamins and digestion.</li>
+            <li>Drink water through the day (about 6–8 cups for most teens), and more when active or hot.</li>
+            <li>Get calcium for growing bones: milk, yogurt, cheese, fortified soy milk, tofu.</li>
+            <li>Get iron: meat, beans, lentils, leafy greens, fortified cereal. Vitamin C foods help you absorb plant iron.</li>
+            <li>Enjoy favorite foods guilt-free as part of a balanced week.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Habits to Skip</h3>
+          <ul>
+            <li>Skipping breakfast or lunch to "save" calories.</li>
+            <li>Cutting out entire food groups (like carbs or healthy fats).</li>
+            <li>Strict calorie-counting apps or crash diets while growing.</li>
+            <li>Using extra workouts as punishment after eating a treat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Quick 5-Minute Fuel Builder</h3>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" onclick="filterSnacks('all', this)">All Ideas</button>
+        <button type="button" class="tab-btn" onclick="filterSnacks('breakfast', this)">Quick Breakfast</button>
+        <button type="button" class="tab-btn" onclick="filterSnacks('school', this)">After-School Energy</button>
+        <button type="button" class="tab-btn" onclick="filterSnacks('recovery', this)">Post-Workout</button>
+      </div>
+
+      <div class="snack-grid" id="snackGrid">
+        <div class="snack-card" data-category="breakfast"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="8" width="26" height="8" rx="3" fill="#94a3b8"/><rect x="15" y="15" width="34" height="42" rx="8" fill="#fef3c7"/><path d="M15 34h34v15a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8Z" fill="#d6a66b"/><circle cx="26" cy="27" r="4" fill="#f43f5e"/><circle cx="39" cy="25" r="4" fill="#818cf8"/></svg><span class="snack-tag">Quick Breakfast • Night before</span><strong>Overnight Oats</strong><p>Oats, milk or soy milk, yogurt and fruit in a jar.</p></div>
+        <div class="snack-card" data-category="school"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 24c-6-16 46-18 40 0v32H12Z" fill="#fcd34d" stroke="#b45309" stroke-width="3"/><g fill="#7c2d12"><ellipse cx="24" cy="32" rx="5" ry="3"/><ellipse cx="40" cy="38" rx="5" ry="3"/><ellipse cx="27" cy="45" rx="5" ry="3"/></g><circle cx="40" cy="26" r="5" fill="#ef4444"/></svg><span class="snack-tag">After-School • 3 Mins</span><strong>Bean & Cheese Toast</strong><p>Whole-grain toast with beans, cheese and tomato.</p></div>
+        <div class="snack-card" data-category="recovery"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 18c2 24 22 38 44 28-6 17-48 18-48-26Z" fill="#fde047" stroke="#a16207" stroke-width="2"/><path d="M12 18l-2-7" stroke="#78350f" stroke-width="5"/></svg><span class="snack-tag">Post-Workout • 2 Mins</span><strong>Milk, Banana & Trail Mix</strong><p>A glass of milk or soy milk, a banana, and a handful of nuts and dried fruit (skip nuts if allergic).</p></div>
+        <div class="snack-card" data-category="breakfast"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 36c-4-14 10-26 24-22s20 18 8 26-28 8-32-4Z" fill="#fff" stroke="#cbd5e1"/><circle cx="32" cy="30" r="9" fill="#fbbf24"/></svg>
+          <span class="snack-tag">Quick Breakfast &bull; 4 Mins</span>
+          <strong>Eggs on Whole-Grain Toast + Fruit</strong>
+          <p>2 scrambled or fried eggs on whole-wheat toast with a banana or handful of berries for steady morning focus.</p>
+        </div>
+        <div class="snack-card" data-category="breakfast"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30Z" fill="#38bdf8"/><circle cx="22" cy="27" r="7" fill="#f43f5e"/><circle cx="34" cy="23" r="8" fill="#818cf8"/><circle cx="45" cy="27" r="6" fill="#f43f5e"/></svg>
+          <span class="snack-tag">Quick Breakfast &bull; 3 Mins</span>
+          <strong>Greek Yogurt Power Bowl</strong>
+          <p>Plain or vanilla Greek yogurt topped with rolled oats, sliced strawberries, and a drizzle of honey or peanut butter.</p>
+        </div>
+        <div class="snack-card" data-category="school"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 22 12 56l32-18c8-6 7-12 0-16Z" fill="#fb923c"/><path d="M43 23c-2-12 3-15 6-15 2 7 0 11-4 15 5-6 11-7 14-3-4 6-9 7-14 4" fill="#22c55e"/></svg>
+          <span class="snack-tag">After-School &bull; 2 Mins</span>
+          <strong>Hummus, Pita &amp; Crunch Plate</strong>
+          <p>Whole-grain pita triangles with hummus, baby carrots, cucumber slices, and a cheese stick.</p>
+        </div>
+        <div class="snack-card" data-category="school"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 20c-10-9-23-1-22 13 1 13 10 24 17 24 3 0 3-2 5-2s2 2 5 2c7 0 16-11 17-24 1-14-12-22-22-13Z" fill="#ef4444"/><path d="M32 20V10" stroke="#78350f" stroke-width="4"/><path d="M33 13c3-8 11-8 15-5-4 6-10 8-15 5Z" fill="#22c55e"/></svg>
+          <span class="snack-tag">After-School &bull; 2 Mins</span>
+          <strong>Apple Slices &amp; Nut Butter</strong>
+          <p>Crisp apple wedges paired with peanut or almond butter and a glass of milk or soy milk.</p>
+        </div>
+        <div class="snack-card" data-category="recovery"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 44a26 26 0 0 1 52 0Z" fill="#fcd34d" stroke="#b45309" stroke-width="3"/><g fill="#92400e"><circle cx="22" cy="32" r="2"/><circle cx="34" cy="26" r="2"/><circle cx="44" cy="35" r="2"/></g><path d="M8 48h48" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/></svg>
+          <span class="snack-tag">Post-Workout &bull; 5 Mins</span>
+          <strong>Chicken or Black Bean Quesadilla</strong>
+          <p>Whole-wheat tortilla warmed with shredded cheese, canned black beans or leftover chicken, and salsa.</p>
+        </div>
+        <div class="snack-card" data-category="recovery"><svg class="snack-art" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M17 20h30l-5 38H22Z" fill="#f472b6"/><path d="M15 20h34" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/><path d="M33 20 42 4" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/></svg>
+          <span class="snack-tag">Post-Workout &bull; 3 Mins</span>
+          <strong>Berry &amp; Banana Smoothie</strong>
+          <p>Blend milk, frozen berries, half a banana, and a spoonful of Greek yogurt or oats for easy recovery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sleep" aria-label="Sleep">
+      <h2><svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Sleep &amp; Recovery</h2>
+      <svg class="banner small" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Quiet night sky with a moon over hills">
+        <rect width="900" height="140" fill="#1e1b4b"/><circle cx="450" cy="52" r="30" fill="#fde68a"/><circle cx="464" cy="42" r="27" fill="#1e1b4b"/>
+        <g fill="#fff" class="twinkle"><circle cx="300" cy="30" r="3"/><circle cx="360" cy="72" r="2"/><circle cx="560" cy="28" r="2"/><circle cx="620" cy="68" r="3"/><circle cx="180" cy="55" r="2"/><circle cx="740" cy="38" r="2"/></g>
+        <path d="M0 108Q200 65 430 112T900 95V140H0Z" fill="#312e81"/>
+      </svg>
+      <p>Teens aged 13–18 should regularly get <strong>8–10 hours</strong> per 24 hours. It supports attention, learning, mood and health.</p>
+      <div class="nutrition-cols">
+        <div class="info-box"><h3>Wind-down</h3><ul><li>Pick a bedtime that leaves at least 8 hours before your alarm.</li><li>Pack your bag and clothes early.</li><li>Put screens away before bed and charge the phone away from your pillow.</li></ul></div>
+        <div class="info-box"><h3>Reset your head</h3><ul><li>Try 5 slow breaths.</li><li>Write down tomorrow's top 3 tasks.</li><li>If stress or poor sleep keeps going, tell a parent, school counselor or doctor.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Teen Growth Reminder & Reset -->
+    <section class="card" id="safety" aria-label="Important Wellness Reminder">
+      <div class="notice-banner">
+        <strong>Important Note for Growing Teenagers</strong>
+        At age 15, your body is still growing. Genetics shape where it stores weight, and no exercise targets one spot. This plan is for strength, energy and health, not dieting. Talk with a parent and doctor before any weight-related plan.
+      </div>
+      <h3>Before you start</h3>
+      <p>Check with a doctor first if you have a heart condition, high blood pressure, seizures, a past cancer treated with chemotherapy, an injury, or any other medical concern. Stop and tell an adult if you feel pain, dizziness, chest pain, faintness or unusual shortness of breath.</p>
+      <h3>Sources</h3>
+      <ul class="sources">
+        <li><a href="https://www.cdc.gov/physical-activity-basics/guidelines/children.html">CDC: Child activity overview</a></li>
+        <li><a href="https://www.healthychildren.org/English/healthy-living/sports/Pages/Strength-Training.aspx">American Academy of Pediatrics: Strength training</a></li>
+        <li><a href="https://aasm.org/advocacy/position-statements/teen-sleep-duration-health-advisory/">American Academy of Sleep Medicine: Teen sleep</a></li>
+        <li><a href="https://www.rch.org.au/kidsinfo/fact_sheets/Nutrition_teens_and_young_people/">Royal Children's Hospital Melbourne: Teen nutrition</a></li>
+        <li><a href="https://www.aboutkidshealth.ca/healthy-eating-for-teens">AboutKidsHealth: Healthy eating for teens</a></li>
+      </ul>
+      <button type="button" class="btn btn-danger" onclick="openResetModal()">Reset All Tracker Progress</button>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">Reset 30-Day Progress?</h2>
+      <p style="color: var(--text-secondary); font-size: 0.92rem;">
+        This will clear all saved days and checked habits from this browser. This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeResetModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="confirmReset()">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 7-day rotating schedule
+    const schedule = [
+  {
+    "tag": "Strength A",
+    "title": "Full-Body Strength A",
+    "standardDuration": "35–45 mins",
+    "standardDesc": "Controlled form comes before more reps.",
+    "steps": [
+      "Warm up 10 min: easy walk or march, arm circles, leg swings, practice squats",
+      "Circuit: Squat, Incline Push-Up, Glute Bridge, Bird Dog. Rest 45–60 sec between moves",
+      "Cool down 10 min: easy walking, then gentle stretches"
+    ],
+    "quickDuration": "About 10 mins",
+    "quickDesc": "A shorter version for packed days (less warm-up than usual, so go gently).",
+    "quickSteps": [
+      "Warm up 3 min: march, arm circles, easy squats",
+      "1 round: Squat, Incline Push-Up, Glute Bridge, Bird Dog",
+      "2 min easy stretching"
+    ]
+  },
+  {
+    "tag": "Cardio",
+    "title": "Brisk Walk, Bike, or Swim",
+    "standardDuration": "30–45 mins",
+    "standardDesc": "Build stamina at a talk-but-not-sing effort.",
+    "steps": [
+      "5 min easy start",
+      "20–35 min steady movement",
+      "5 min easy finish"
+    ],
+    "quickDuration": "10 mins",
+    "quickDesc": "A quick burst still counts.",
+    "quickSteps": [
+      "2 min easy",
+      "6 min brisk",
+      "2 min easy"
+    ]
+  },
+  {
+    "tag": "Strength B",
+    "title": "Full-Body Strength B",
+    "standardDuration": "35–45 mins",
+    "standardDesc": "Controlled form comes before more reps.",
+    "steps": [
+      "Warm up 10 min: easy walk or march, arm circles, leg swings, practice squats",
+      "Circuit: Reverse Lunge, Incline Push-Up, Glute Bridge, Forearm Plank. Rest 45–60 sec between moves",
+      "Cool down 10 min: easy walking, then gentle stretches"
+    ],
+    "quickDuration": "About 10 mins",
+    "quickDesc": "A shorter version for packed days (less warm-up than usual, so go gently).",
+    "quickSteps": [
+      "Warm up 3 min: march, arm circles, easy squats",
+      "1 round: Reverse Lunge, Incline Push-Up, Glute Bridge, Forearm Plank",
+      "2 min easy stretching"
+    ]
+  },
+  {
+    "tag": "Mobility",
+    "title": "Mobility + Easy Movement",
+    "standardDuration": "20–30 mins",
+    "standardDesc": "Loosen up after sitting at a desk.",
+    "steps": [
+      "10–15 min relaxed walk",
+      "Hips, hamstrings, chest, shoulders: 20–30 sec each, twice",
+      "5 slow breaths"
+    ],
+    "quickDuration": "8 mins",
+    "quickDesc": "A short desk reset.",
+    "quickSteps": [
+      "3 min walk",
+      "5 min gentle stretching"
+    ]
+  },
+  {
+    "tag": "Strength C",
+    "title": "Full-Body Strength C",
+    "standardDuration": "35–45 mins",
+    "standardDesc": "Controlled form comes before more reps.",
+    "steps": [
+      "Warm up 10 min: easy walk or march, arm circles, leg swings, practice squats",
+      "Circuit: Squat, Reverse Lunge, Incline Push-Up, Bird Dog, Forearm Plank. Rest 45–60 sec between moves",
+      "Cool down 10 min: easy walking, then gentle stretches"
+    ],
+    "quickDuration": "About 10 mins",
+    "quickDesc": "A shorter version for packed days (less warm-up than usual, so go gently).",
+    "quickSteps": [
+      "Warm up 3 min: march, arm circles, easy squats",
+      "1 round: Squat, Reverse Lunge, Incline Push-Up, Bird Dog, Forearm Plank",
+      "2 min easy stretching"
+    ]
+  },
+  {
+    "tag": "Fun Day",
+    "title": "Sport or Your Choice",
+    "standardDuration": "45–60 mins",
+    "standardDesc": "Basketball, soccer, dancing, hiking, skating: pick what you enjoy.",
+    "steps": [
+      "Warm up 10 min",
+      "Play, with water breaks",
+      "Cool down"
+    ],
+    "quickDuration": "10 mins",
+    "quickDesc": "Three favorite songs, keep moving.",
+    "quickSteps": [
+      "Dance, shoot hoops, or jump rope",
+      "Easy finish"
+    ]
+  },
+  {
+    "tag": "Easy Day",
+    "title": "Recover & Recharge",
+    "standardDuration": "Relaxed",
+    "standardDesc": "No strength training. Gentle movement and good sleep.",
+    "steps": [
+      "Easy walk, bike ride or stretching",
+      "Plan the week’s meals and snacks with family",
+      "Set a bedtime"
+    ],
+    "quickDuration": "Relaxed",
+    "quickDesc": "Keep it light.",
+    "quickSteps": [
+      "Short walk",
+      "Early wind-down"
+    ]
+  }
+];
+
+    const weekNotes = ["Week 1: learn the moves, 1 round.", "Week 2: 1–2 rounds with smooth control.", "Week 3: 2 rounds, add reps only with clean form.", "Week 4+: 2 rounds, up to 3 if comfortable."];
+
+    // Daily wellness & nutrition habits
+    const dailyHabits = [
+      "Ate a balanced breakfast to start the day",
+      "Included fruit or vegetables with meals",
+      "Included a good protein source (eggs, chicken, beans, yogurt, fish)",
+      "Drank water regularly throughout school & home",
+      "Had regular meals and balanced snacks when hungry",
+      "Completed today's movement or rest goal",
+      "Made time for wind-down and restful sleep"
+    ];
+
+    // Application state persisted in localStorage
+    let selectedDay = 0;
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; }
+    }
+    let busyMode = load("wellnessBusyMode", false);
+    let completedDays = load("wellnessDays", {});
+
+    // Initialize UI on load
+    function init() {
+      document.getElementById("busyModeToggle").checked = busyMode;
+      setWorkoutTab(busyMode ? "quick" : "standard");
+      renderCalendar();
+      renderDayDetails();
+      updateStats();
+    }
+
+    // Toggle 10-minute Busy School Day Mode
+    function toggleBusyMode(isEnabled) {
+      busyMode = isEnabled;
+      localStorage.setItem("wellnessBusyMode", JSON.stringify(busyMode));
+      setWorkoutTab(busyMode ? "quick" : "standard");
+      renderDayDetails();
+    }
+
+    // Switch reps badges in the Strength Form Guide between Standard and Busy Day
+    function setWorkoutTab(mode) {
+      const tabStandard = document.getElementById("tabStandard");
+      const tabQuick = document.getElementById("tabQuick");
+      const summary = document.getElementById("circuitSummary");
+      const badges = document.querySelectorAll(".reps-badge");
+
+      if (mode === "quick") {
+        tabQuick.classList.add("active");
+        tabStandard.classList.remove("active");
+        summary.textContent = "Busy Day: 1 round with 30 seconds rest between moves.";
+        badges.forEach(b => b.textContent = b.getAttribute("data-quick"));
+      } else {
+        tabStandard.classList.add("active");
+        tabQuick.classList.remove("active");
+        summary.textContent = "Standard Circuit: Complete 1 to 2 rounds (see the 4-week plan) at a comfortable pace, resting 45–60 seconds between exercises.";
+        badges.forEach(b => b.textContent = b.getAttribute("data-standard"));
+      }
+    }
+
+    // Render 30-day interactive calendar grid
+    function renderCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < 30; i++) {
+        const plan = schedule[i % 7];
+        const isDone = Boolean(completedDays[i] && completedDays[i].saved);
+        const isSelected = i === selectedDay;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-tile" + (isSelected ? " active" : "") + (isDone ? " done" : "");
+        btn.setAttribute("aria-pressed", isSelected);
+        btn.onclick = () => {
+          selectedDay = i;
+          renderCalendar();
+          renderDayDetails();
+        };
+
+        btn.innerHTML = `
+          <div class="day-top">
+            <span class="day-num">Day ${i + 1}</span>
+            <span class="day-check">${isDone ? "✓ Done" : ""}</span>
+          </div>
+          <div class="day-focus">${plan.tag}</div>
+        `;
+
+        grid.appendChild(btn);
+      }
+    }
+
+    // Render details & habit checkboxes for selected day
+    function renderDayDetails() {
+      const plan = schedule[selectedDay % 7];
+      const dayRecord = completedDays[selectedDay] || { habits: [] };
+
+      document.getElementById("dayTitle").textContent = `Day ${selectedDay + 1} — ${plan.tag}`;
+      document.getElementById("dayActivity").textContent = plan.title;
+      document.getElementById("dayDuration").textContent = busyMode ? plan.quickDuration : plan.standardDuration;
+      document.getElementById("dayDescription").textContent = busyMode ? plan.quickDesc : plan.standardDesc;
+
+      const week = Math.min(Math.floor(selectedDay / 7), 3);
+      document.getElementById("weekFocus").textContent = plan.tag.startsWith("Strength") && !busyMode ? weekNotes[week] : "";
+      document.getElementById("daySteps").replaceChildren(...(busyMode ? plan.quickSteps : plan.steps).map(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        return li;
+      }));
+
+      const list = document.getElementById("habitChecklist");
+      list.innerHTML = "";
+
+      dailyHabits.forEach((habitText, idx) => {
+        const isChecked = Array.isArray(dayRecord.habits) && dayRecord.habits.includes(idx);
+
+        const label = document.createElement("label");
+        label.className = "habit-item" + (isChecked ? " checked" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = isChecked;
+        checkbox.onchange = () => {
+          toggleHabit(idx, checkbox.checked);
+          label.classList.toggle("checked", checkbox.checked);
+        };
+
+        const span = document.createElement("span");
+        span.textContent = habitText;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+    }
+
+    // Update individual habit check in memory
+    function toggleHabit(habitIndex, isChecked) {
+      if (!completedDays[selectedDay]) {
+        completedDays[selectedDay] = { habits: [], saved: false };
+      }
+      let current = completedDays[selectedDay].habits || [];
+      if (isChecked && !current.includes(habitIndex)) {
+        current.push(habitIndex);
+      } else if (!isChecked) {
+        current = current.filter(item => item !== habitIndex);
+      }
+      completedDays[selectedDay].habits = current;
+      localStorage.setItem("wellnessDays", JSON.stringify(completedDays));
+    }
+
+    // Persist selected day to localStorage
+    function saveDay() {
+      if (!completedDays[selectedDay]) {
+        completedDays[selectedDay] = { habits: [] };
+      }
+      completedDays[selectedDay].saved = true;
+      localStorage.setItem("wellnessDays", JSON.stringify(completedDays));
+
+      renderCalendar();
+      updateStats();
+
+      const feedback = document.getElementById("saveFeedback");
+      feedback.classList.add("show");
+      clearTimeout(window._saveTimer);
+      window._saveTimer = setTimeout(() => {
+        feedback.classList.remove("show");
+      }, 2400);
+    }
+
+    // Advance to next day
+    function selectNextDay() {
+      if (selectedDay < 29) {
+        selectedDay++;
+        renderCalendar();
+        renderDayDetails();
+      }
+    }
+
+    // Calculate saved days & consecutive streak
+    function updateStats() {
+      let savedCount = 0;
+      for (let i = 0; i < 30; i++) {
+        if (completedDays[i] && completedDays[i].saved) {
+          savedCount++;
+        }
+      }
+
+      // Calculate longest or current consecutive run from latest completed day
+      let currentStreak = 0;
+      let maxStreak = 0;
+      for (let i = 0; i < 30; i++) {
+        if (completedDays[i] && completedDays[i].saved) {
+          currentStreak++;
+          if (currentStreak > maxStreak) maxStreak = currentStreak;
+        } else {
+          currentStreak = 0;
+        }
+      }
+
+      const pct = Math.round((savedCount / 30) * 100);
+      document.getElementById("completedCount").textContent = savedCount;
+      document.getElementById("streakCount").textContent = maxStreak;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressBarWrap").setAttribute("aria-valuenow", savedCount);
+    }
+
+    // Filter 5-minute teen snack cards
+    function filterSnacks(category, clickedBtn) {
+      const buttons = clickedBtn.parentElement.querySelectorAll(".tab-btn");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+
+      const cards = document.querySelectorAll("#snackGrid .snack-card");
+      cards.forEach(card => {
+        if (category === "all" || card.getAttribute("data-category") === category) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    // Custom Modal Reset Handlers
+    function openResetModal() {
+      document.getElementById("resetModal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.remove("open");
+    }
+
+    function confirmReset() {
+      completedDays = {};
+      localStorage.removeItem("wellnessDays");
+      selectedDay = 0;
+      closeResetModal();
+      renderCalendar();
+      renderDayDetails();
+      updateStats();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
