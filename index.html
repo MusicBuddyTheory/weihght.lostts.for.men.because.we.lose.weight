@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>30-Day Fitness & Wellness Challenge</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
 <body>
   <main>
     <!-- Header -->
     <header class="header-wrap">
-      <span class="badge-pill">Teen Wellness &amp; Strength Tracker</span>
+      <div class="brand"><img src="favicon.svg" alt="" width="56" height="56" />
+      <span class="badge-pill">Teen Wellness &amp; Strength Tracker</span></div>
       <div>
         <h1>30-Day Fitness &amp; Wellness</h1>
         <p class="subtitle">
@@ -19,14 +22,24 @@
       </div>
     </header>
 
+    <svg class="banner" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunny park with a runner and a cyclist">
+      <rect width="900" height="220" fill="#7dd3fc"/><circle class="float" cx="760" cy="55" r="30" fill="#fde047"/>
+      <g fill="#fff" class="drift"><ellipse cx="150" cy="48" rx="46" ry="15"/><ellipse cx="178" cy="38" rx="27" ry="17"/><ellipse cx="520" cy="62" rx="40" ry="12"/><ellipse cx="540" cy="53" rx="22" ry="14"/></g>
+      <path d="M0 150Q170 70 370 150T900 120V220H0Z" fill="#6ee7b7"/><path d="M0 175Q250 120 480 178T900 165V220H0Z" fill="#10b981"/>
+      <path d="M0 205Q450 175 900 205V220H0Z" fill="#fde68a"/>
+      <g fill="#047857"><circle cx="70" cy="130" r="25"/><circle cx="830" cy="130" r="30"/><circle cx="102" cy="144" r="17"/></g><path d="M70 140v38M830 145v35M102 150v28" stroke="#78350f" stroke-width="6"/>
+      <g stroke="#0f172a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M312 126l-10 33M302 159l25 12 3 24M302 159l-18 20-28 2M308 135l24 12 18-12M308 135l-26 4-10 18"/></g><circle cx="320" cy="109" r="13" fill="#0f172a"/>
+      <g stroke="#0f172a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="560" cy="176" r="23"/><circle cx="632" cy="176" r="23"/><path d="M560 176l24-33h35l13 33M584 143l15 33h-39M599 176l20-33-2-12h11M578 143h14M583 140l22-30 14 22M601 116l-11 40 12 16"/></g><circle cx="612" cy="97" r="12" fill="#0f172a"/>
+    </svg>
+
     <nav class="site-nav" aria-label="Sections">
-      <a href="#progress">Progress</a><a href="#calendar">Calendar</a><a href="#detailCard">Today</a><a href="#plan">4-Week Plan</a><a href="#moves">Moves</a><a href="#fuel">Fuel</a><a href="#sleep">Sleep</a><a href="#safety">Safety</a>
+      <a href="#progress"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Progress</a><a href="#calendar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a><a href="#detailCard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Today</a><a href="#plan"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>4-Week Plan</a><a href="#moves"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/></svg>Moves</a><a href="#fuel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-3-3-8-1-8 4s4 9 6 9c1 0 1-.6 2-.6s1 .6 2 .6c2 0 6-4 6-9s-5-7-8-4ZM12 8c0-3 1-5 4-5"/></svg>Fuel</a><a href="#sleep"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Sleep</a><a href="#safety"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6ZM8.5 12l2.500 2.500 4.500-5"/></svg>Safety</a>
     </nav>
 
     <!-- Progress & Busy Day Toggle Card -->
     <section class="card" id="progress" aria-label="Monthly Progress">
       <div class="progress-header">
-        <h2 style="margin:0;">Monthly Progress</h2>
+        <h2 style="margin:0;"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Monthly Progress</h2>
         <div class="stats-row">
           <div class="stat-chip"><span id="completedCount">0</span> / 30 Days Saved</div>
           <div class="stat-chip">Longest Streak: <span id="streakCount">0</span> Days</div>
@@ -50,7 +63,7 @@
 
     <!-- 30-Day Interactive Calendar -->
     <section class="card" id="calendar" aria-label="30 Day Calendar">
-      <h2>Choose Your Day</h2>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Choose Your Day</h2>
       <div class="calendar-legend">
         <span class="legend-item"><span class="dot" style="background:var(--accent);"></span> Saved / Completed</span>
         <span class="legend-item"><span class="dot" style="background:var(--border-hover);"></span> Selected Day</span>
@@ -83,7 +96,7 @@
     </section>
 
     <section class="card" id="plan" aria-label="Four week plan">
-      <h2>Your 4-Week Build</h2>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>Your 4-Week Build</h2>
       <div class="nutrition-cols">
         <div class="info-box"><h3>Week 1 · Learn (Days 1–7)</h3><p>1 round. Slow reps. Ask a PE teacher, coach, or trained adult to check your form.</p></div>
         <div class="info-box"><h3>Week 2 · Settle In (Days 8–14)</h3><p>1–2 rounds. Same moves, smoother control.</p></div>
@@ -95,7 +108,7 @@
 
     <!-- Moves -->
     <section class="card" id="moves" aria-label="Visual Strength Guide">
-      <h2>Strength &amp; Movement Form Guide</h2>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/></svg>Strength &amp; Movement Form Guide</h2>
       <p style="color: var(--text-secondary); font-size: 0.92rem;">
         Focus on smooth, controlled repetitions rather than speed. Strong leg, glute, and core muscles support posture, sports stamina, and overall health.
       </p>
@@ -150,7 +163,7 @@
 
     <!-- Teen Nutrition & 5-Minute Fuel Builder -->
     <section class="card" id="fuel" aria-label="Nutrition and Quick Fuel">
-      <h2>Balanced Fuel &amp; 5-Minute Teen Snack Ideas</h2>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-3-3-8-1-8 4s4 9 6 9c1 0 1-.6 2-.6s1 .6 2 .6c2 0 6-4 6-9s-5-7-8-4ZM12 8c0-3 1-5 4-5"/></svg>Balanced Fuel &amp; 5-Minute Teen Snack Ideas</h2>
       <div class="nutrition-cols">
         <div class="info-box">
           <h3>Habits That Support Growth &amp; Energy</h3>
@@ -184,35 +197,35 @@
       </div>
 
       <div class="snack-grid" id="snackGrid">
-        <div class="snack-card" data-category="breakfast"><span class="snack-tag">Quick Breakfast • Night before</span><strong>Overnight Oats</strong><p>Oats, milk or soy milk, yogurt and fruit in a jar.</p></div>
-        <div class="snack-card" data-category="school"><span class="snack-tag">After-School • 3 Mins</span><strong>Bean & Cheese Toast</strong><p>Whole-grain toast with beans, cheese and tomato.</p></div>
-        <div class="snack-card" data-category="recovery"><span class="snack-tag">Post-Workout • 2 Mins</span><strong>Milk, Banana & Trail Mix</strong><p>A glass of milk or soy milk, a banana, and a handful of nuts and dried fruit (skip nuts if allergic).</p></div>
-        <div class="snack-card" data-category="breakfast">
+        <div class="snack-card" data-category="breakfast"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="8" width="26" height="8" rx="3" fill="#94a3b8"/><rect x="15" y="15" width="34" height="42" rx="8" fill="#fef3c7"/><path d="M15 34h34v15a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8Z" fill="#d6a66b"/><circle cx="26" cy="27" r="4" fill="#f43f5e"/><circle cx="39" cy="25" r="4" fill="#818cf8"/></svg><span class="snack-tag">Quick Breakfast • Night before</span><strong>Overnight Oats</strong><p>Oats, milk or soy milk, yogurt and fruit in a jar.</p></div>
+        <div class="snack-card" data-category="school"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 24c-6-16 46-18 40 0v32H12Z" fill="#fcd34d" stroke="#b45309" stroke-width="3"/><g fill="#7c2d12"><ellipse cx="24" cy="32" rx="5" ry="3"/><ellipse cx="40" cy="38" rx="5" ry="3"/><ellipse cx="27" cy="45" rx="5" ry="3"/></g><circle cx="40" cy="26" r="5" fill="#ef4444"/></svg><span class="snack-tag">After-School • 3 Mins</span><strong>Bean & Cheese Toast</strong><p>Whole-grain toast with beans, cheese and tomato.</p></div>
+        <div class="snack-card" data-category="recovery"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 18c2 24 22 38 44 28-6 17-48 18-48-26Z" fill="#fde047" stroke="#a16207" stroke-width="2"/><path d="M12 18l-2-7" stroke="#78350f" stroke-width="5"/></svg><span class="snack-tag">Post-Workout • 2 Mins</span><strong>Milk, Banana & Trail Mix</strong><p>A glass of milk or soy milk, a banana, and a handful of nuts and dried fruit (skip nuts if allergic).</p></div>
+        <div class="snack-card" data-category="breakfast"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 36c-4-14 10-26 24-22s20 18 8 26-28 8-32-4Z" fill="#fff" stroke="#cbd5e1"/><circle cx="32" cy="30" r="9" fill="#fbbf24"/></svg>
           <span class="snack-tag">Quick Breakfast &bull; 4 Mins</span>
           <strong>Eggs on Whole-Grain Toast + Fruit</strong>
           <p>2 scrambled or fried eggs on whole-wheat toast with a banana or handful of berries for steady morning focus.</p>
         </div>
-        <div class="snack-card" data-category="breakfast">
+        <div class="snack-card" data-category="breakfast"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30Z" fill="#38bdf8"/><circle cx="22" cy="27" r="7" fill="#f43f5e"/><circle cx="34" cy="23" r="8" fill="#818cf8"/><circle cx="45" cy="27" r="6" fill="#f43f5e"/></svg>
           <span class="snack-tag">Quick Breakfast &bull; 3 Mins</span>
           <strong>Greek Yogurt Power Bowl</strong>
           <p>Plain or vanilla Greek yogurt topped with rolled oats, sliced strawberries, and a drizzle of honey or peanut butter.</p>
         </div>
-        <div class="snack-card" data-category="school">
+        <div class="snack-card" data-category="school"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 22 12 56l32-18c8-6 7-12 0-16Z" fill="#fb923c"/><path d="M43 23c-2-12 3-15 6-15 2 7 0 11-4 15 5-6 11-7 14-3-4 6-9 7-14 4" fill="#22c55e"/></svg>
           <span class="snack-tag">After-School &bull; 2 Mins</span>
           <strong>Hummus, Pita &amp; Crunch Plate</strong>
           <p>Whole-grain pita triangles with hummus, baby carrots, cucumber slices, and a cheese stick.</p>
         </div>
-        <div class="snack-card" data-category="school">
+        <div class="snack-card" data-category="school"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 20c-10-9-23-1-22 13 1 13 10 24 17 24 3 0 3-2 5-2s2 2 5 2c7 0 16-11 17-24 1-14-12-22-22-13Z" fill="#ef4444"/><path d="M32 20V10" stroke="#78350f" stroke-width="4"/><path d="M33 13c3-8 11-8 15-5-4 6-10 8-15 5Z" fill="#22c55e"/></svg>
           <span class="snack-tag">After-School &bull; 2 Mins</span>
           <strong>Apple Slices &amp; Nut Butter</strong>
           <p>Crisp apple wedges paired with peanut or almond butter and a glass of milk or soy milk.</p>
         </div>
-        <div class="snack-card" data-category="recovery">
+        <div class="snack-card" data-category="recovery"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 44a26 26 0 0 1 52 0Z" fill="#fcd34d" stroke="#b45309" stroke-width="3"/><g fill="#92400e"><circle cx="22" cy="32" r="2"/><circle cx="34" cy="26" r="2"/><circle cx="44" cy="35" r="2"/></g><path d="M8 48h48" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/></svg>
           <span class="snack-tag">Post-Workout &bull; 5 Mins</span>
           <strong>Chicken or Black Bean Quesadilla</strong>
           <p>Whole-wheat tortilla warmed with shredded cheese, canned black beans or leftover chicken, and salsa.</p>
         </div>
-        <div class="snack-card" data-category="recovery">
+        <div class="snack-card" data-category="recovery"><svg class="snack-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M17 20h30l-5 38H22Z" fill="#f472b6"/><path d="M15 20h34" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/><path d="M33 20 42 4" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/></svg>
           <span class="snack-tag">Post-Workout &bull; 3 Mins</span>
           <strong>Berry &amp; Banana Smoothie</strong>
           <p>Blend milk, frozen berries, half a banana, and a spoonful of Greek yogurt or oats for easy recovery.</p>
@@ -221,7 +234,12 @@
     </section>
 
     <section class="card" id="sleep" aria-label="Sleep">
-      <h2>Sleep &amp; Recovery</h2>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Sleep &amp; Recovery</h2>
+      <svg class="banner small" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Quiet night sky with a moon over hills">
+        <rect width="900" height="140" fill="#1e1b4b"/><circle cx="450" cy="52" r="30" fill="#fde68a"/><circle cx="464" cy="42" r="27" fill="#1e1b4b"/>
+        <g fill="#fff" class="twinkle"><circle cx="300" cy="30" r="3"/><circle cx="360" cy="72" r="2"/><circle cx="560" cy="28" r="2"/><circle cx="620" cy="68" r="3"/><circle cx="180" cy="55" r="2"/><circle cx="740" cy="38" r="2"/></g>
+        <path d="M0 108Q200 65 430 112T900 95V140H0Z" fill="#312e81"/>
+      </svg>
       <p>Teens aged 13–18 should regularly get <strong>8–10 hours</strong> per 24 hours. It supports attention, learning, mood and health.</p>
       <div class="nutrition-cols">
         <div class="info-box"><h3>Wind-down</h3><ul><li>Pick a bedtime that leaves at least 8 hours before your alarm.</li><li>Pack your bag and clothes early.</li><li>Put screens away before bed and charge the phone away from your pillow.</li></ul></div>
