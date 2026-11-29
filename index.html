@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30-Day Fitness & Wellness Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <!-- Header -->
+    <header class="header-wrap">
+      <span class="badge-pill">Teen Wellness &amp; Strength Tracker</span>
+      <div>
+        <h1>30-Day Fitness &amp; Wellness</h1>
+        <p class="subtitle">
+          A realistic month of building full-body strength, stamina, balanced nutrition, and restful sleep—designed to fit around a busy school schedule.
+        </p>
+      </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#progress">Progress</a><a href="#calendar">Calendar</a><a href="#detailCard">Today</a><a href="#plan">4-Week Plan</a><a href="#moves">Moves</a><a href="#fuel">Fuel</a><a href="#sleep">Sleep</a><a href="#safety">Safety</a>
+    </nav>
+
+    <!-- Progress & Busy Day Toggle Card -->
+    <section class="card" id="progress" aria-label="Monthly Progress">
+      <div class="progress-header">
+        <h2 style="margin:0;">Monthly Progress</h2>
+        <div class="stats-row">
+          <div class="stat-chip"><span id="completedCount">0</span> / 30 Days Saved</div>
+          <div class="stat-chip">Longest Streak: <span id="streakCount">0</span> Days</div>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBarWrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="busy-toggle-bar">
+        <div class="busy-toggle-info">
+          <strong>Busy School Day Mode (10-Min Quick Routine)</strong>
+          <small>Packed schedule with homework or activities? Switch on for fast 10-minute movement options.</small>
+        </div>
+        <label class="switch" aria-label="Toggle Busy School Day Mode">
+          <input type="checkbox" id="busyModeToggle" onchange="toggleBusyMode(this.checked)" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 30-Day Interactive Calendar -->
+    <section class="card" id="calendar" aria-label="30 Day Calendar">
+      <h2>Choose Your Day</h2>
+      <div class="calendar-legend">
+        <span class="legend-item"><span class="dot" style="background:var(--accent);"></span> Saved / Completed</span>
+        <span class="legend-item"><span class="dot" style="background:var(--border-hover);"></span> Selected Day</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- Selected Day Detail View -->
+    <section class="card" id="detailCard" aria-live="polite">
+      <div class="detail-header">
+        <div>
+          <h2 id="dayTitle" style="margin-bottom:4px;">Day 1</h2>
+          <h3 id="dayActivity" style="margin:0;">Full-Body Strength</h3>
+        </div>
+        <span class="duration-pill" id="dayDuration">15–20 mins</span>
+      </div>
+
+      <p id="dayDescription"></p>
+      <p class="muted" id="weekFocus"></p>
+      <ol class="plan-steps" id="daySteps"></ol>
+
+      <h3 style="margin-top:16px;">Daily Healthy Habits Checklist</h3>
+      <div class="habit-list" id="habitChecklist"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="saveDay()">Save Today's Progress</button>
+        <button type="button" class="btn btn-secondary" onclick="selectNextDay()">Next Day &rarr;</button>
+        <span class="save-feedback" id="saveFeedback">✓ Saved to your tracker!</span>
+      </div>
+    </section>
+
+    <section class="card" id="plan" aria-label="Four week plan">
+      <h2>Your 4-Week Build</h2>
+      <div class="nutrition-cols">
+        <div class="info-box"><h3>Week 1 · Learn (Days 1–7)</h3><p>1 round. Slow reps. Ask a PE teacher, coach, or trained adult to check your form.</p></div>
+        <div class="info-box"><h3>Week 2 · Settle In (Days 8–14)</h3><p>1–2 rounds. Same moves, smoother control.</p></div>
+        <div class="info-box"><h3>Week 3 · Build (Days 15–21)</h3><p>2 rounds. Add 1–2 reps only if every rep still looks clean.</p></div>
+        <div class="info-box"><h3>Week 4+ · Own It (Days 22–30)</h3><p>2 rounds, up to 3 if it feels comfortable. Try a slightly lower incline or a longer pause.</p></div>
+      </div>
+      <p class="muted"><strong>The bigger daily goal:</strong> health guidelines suggest 60 minutes or more of moderate-to-vigorous activity a day for ages 6–17. Walking to class, PE, practice and active hobbies all count. Work up to it gradually. At a moderate effort you can talk but not sing. On at least 3 days a week, include some vigorous activity (only a few words between breaths), such as running, soccer or fast dancing.</p>
+    </section>
+
+    <!-- Moves -->
+    <section class="card" id="moves" aria-label="Visual Strength Guide">
+      <h2>Strength &amp; Movement Form Guide</h2>
+      <p style="color: var(--text-secondary); font-size: 0.92rem;">
+        Focus on smooth, controlled repetitions rather than speed. Strong leg, glute, and core muscles support posture, sports stamina, and overall health.
+      </p>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tabStandard" onclick="setWorkoutTab('standard')">Standard Circuit</button>
+        <button type="button" class="tab-btn" id="tabQuick" onclick="setWorkoutTab('quick')">Busy Day Quick Circuit</button>
+      </div>
+
+      <p id="circuitSummary" style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 12px;">
+        Follow the rounds in your 4-week plan at a comfortable pace, resting 45–60 seconds between exercises.
+      </p>
+
+      <p class="muted">Each picture switches between the start and finish positions. Strength A uses the first four moves, B swaps in lunges and planks, C mixes both.</p>
+      <div class="exercise-grid" id="exerciseGrid">
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Squat: standing, then hips back and down"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><rect x="52" y="102" width="28" height="26" rx="4" fill="none" stroke="var(--border-hover)" stroke-width="3"/><g class="pose-a"><polyline points="107,76 109,100 107,124" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="107,38 113,58 117,74" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,36 100,76" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,76 102,100 100,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,38 106,58 110,74" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="18" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="85,94 119,96 107,124" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="111,63 133,68 155,66" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,61 78,94" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="78,94 112,96 100,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,63 126,68 148,66" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="45" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Bodyweight Squat</strong><span class="reps-badge" data-standard="8–10 reps" data-quick="8 reps">8–10 reps</span></div>
+          <p class="exercise-cue">Sit hips back and down, chest up, knees in line with toes, then push through your whole foot to stand. Use a chair as a depth guide.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Incline push-up: arms straight, then chest lowered to the bench"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><rect x="148" y="84" width="48" height="44" rx="4" fill="none" stroke="var(--border-hover)" stroke-width="3"/><g class="pose-a"><polyline points="105,80 77,101 49,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="145,50 154,66 163,82" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="138,50 98,80" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="98,80 70,101 42,122" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="138,50 147,66 156,82" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="153" cy="39" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="111,89 80,106 49,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="154,68 141,82 163,82" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="147,68 104,89" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,89 73,106 42,122" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="147,68 134,82 156,82" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="57" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Incline Push-Up</strong><span class="reps-badge" data-standard="8–10 reps" data-quick="8 reps">8–10 reps</span></div>
+          <p class="exercise-cue">Hands on a sturdy counter or bench that cannot slide. Keep a straight line from head to heels, lower your chest, then press away.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Glute bridge: hips on the floor, then lifted"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="111,118 141,90 157,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="67,121 87,124 109,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,118 104,118" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,118 134,90 150,123" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,121 80,124 102,124" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="113" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="107,92 149,86 157,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="67,121 87,124 109,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,118 100,92" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,92 142,86 150,123" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,121 80,124 102,124" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="113" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Glute Bridge</strong><span class="reps-badge" data-standard="10–12 reps" data-quick="10 reps">10–12 reps</span></div>
+          <p class="exercise-cue">Lie on your back, knees bent, feet flat. Press through your heels to lift your hips, pause 1 second, lower slowly.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Bird dog: hands and knees, then opposite arm and leg extended"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="92,81 92,120 62,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="142,79 142,101 142,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 85,81" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="85,81 85,120 55,123" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 135,101 135,124" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="152" cy="70" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="92,81 92,120 62,123" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="130,79 130,101 130,124" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 85,81" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="85,81 55,80 24,78" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="135,79 163,75 192,71" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="152" cy="70" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Bird Dog</strong><span class="reps-badge" data-standard="6 per side" data-quick="5 per side">6 per side</span></div>
+          <p class="exercise-cue">From hands and knees, reach one arm and the opposite leg long. Keep hips level and back flat. Hold 2 seconds, switch.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Reverse lunge: standing, then one foot stepped back"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="117,76 119,100 117,124" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="117,38 119,58 121,74" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="110,36 110,76" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="110,76 112,100 110,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="110,38 112,58 114,74" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="18" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="102,92 88,118 60,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,57 100,76 104,90" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,55 102,92" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="102,92 132,95 130,124" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,57 108,76 118,88" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="37" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Reverse Lunge</strong><span class="reps-badge" data-standard="6 per side" data-quick="5 per side">6 per side</span></div>
+          <p class="exercise-cue">Step one foot back and lower until both knees bend comfortably, then drive through the front foot. Hold a wall if you wobble.</p>
+        </article>
+        <article class="exercise-card">
+          <div class="svg-diagram-box"><svg viewBox="0 0 220 140" role="img" aria-label="Plank: from knees, then full plank"><line x1="10" y1="128" x2="210" y2="128" stroke="var(--border-hover)" stroke-width="3" stroke-linecap="round"/><g class="pose-a"><polyline points="111,108 91,122 65,108" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="155,97 155,123 177,123" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,97 104,108" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,108 84,122 58,108" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,97 148,123 170,123" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="86" r="10" fill="var(--figure)"/></g><g class="pose-b"><polyline points="107,104 79,112 51,122" stroke="var(--figure-far)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="155,96 155,123 177,123" stroke="var(--figure-far)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,96 100,104" stroke="var(--figure)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,104 72,112 44,122" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,96 148,123 170,123" stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="86" r="10" fill="var(--figure)"/></g></svg></div>
+          <div class="exercise-title-row"><strong>Forearm Plank</strong><span class="reps-badge" data-standard="2 × 15–20 sec" data-quick="1 × 20 sec">2 × 15–20 sec</span></div>
+          <p class="exercise-cue">Elbows under shoulders, body in one line, keep breathing. Drop to your knees if your lower back sags.</p>
+        </article>
+      </div>
+
+      <p style="color: var(--text-secondary); font-size: 0.84rem; margin: 10px 0 0;">
+        <strong>Safety reminder:</strong> Stop immediately if anything feels sharp or painful. Exercises build overall strength and energy—no single move targets fat loss in one spot.
+      </p>
+    </section>
+
+    <!-- Teen Nutrition & 5-Minute Fuel Builder -->
+    <section class="card" id="fuel" aria-label="Nutrition and Quick Fuel">
+      <h2>Balanced Fuel &amp; 5-Minute Teen Snack Ideas</h2>
+      <div class="nutrition-cols">
+        <div class="info-box">
+          <h3>Habits That Support Growth &amp; Energy</h3>
+          <ul>
+            <li>Eat regular meals and after-school snacks when hungry.</li>
+            <li>Pair protein (eggs, chicken, Greek yogurt, beans, fish) with fiber-rich carbs (oats, whole-grain bread, rice, potatoes).</li>
+            <li>Include fruit or vegetables daily for vitamins and digestion.</li>
+            <li>Drink water through the day (about 6–8 cups for most teens), and more when active or hot.</li>
+            <li>Get calcium for growing bones: milk, yogurt, cheese, fortified soy milk, tofu.</li>
+            <li>Get iron: meat, beans, lentils, leafy greens, fortified cereal. Vitamin C foods help you absorb plant iron.</li>
+            <li>Enjoy favorite foods guilt-free as part of a balanced week.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Habits to Skip</h3>
+          <ul>
+            <li>Skipping breakfast or lunch to "save" calories.</li>
+            <li>Cutting out entire food groups (like carbs or healthy fats).</li>
+            <li>Strict calorie-counting apps or crash diets while growing.</li>
+            <li>Using extra workouts as punishment after eating a treat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Quick 5-Minute Fuel Builder</h3>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" onclick="filterSnacks('all', this)">All Ideas</button>
+        <button type="button" class="tab-btn" onclick="filterSnacks('breakfast', this)">Quick Breakfast</button>
+        <button type="button" class="tab-btn" onclick="filterSnacks('school', this)">After-School Energy</button>
+        <button type="button" class="tab-btn" onclick="filterSnacks('recovery', this)">Post-Workout</button>
+      </div>
+
+      <div class="snack-grid" id="snackGrid">
+        <div class="snack-card" data-category="breakfast"><span class="snack-tag">Quick Breakfast • Night before</span><strong>Overnight Oats</strong><p>Oats, milk or soy milk, yogurt and fruit in a jar.</p></div>
+        <div class="snack-card" data-category="school"><span class="snack-tag">After-School • 3 Mins</span><strong>Bean & Cheese Toast</strong><p>Whole-grain toast with beans, cheese and tomato.</p></div>
+        <div class="snack-card" data-category="recovery"><span class="snack-tag">Post-Workout • 2 Mins</span><strong>Milk, Banana & Trail Mix</strong><p>A glass of milk or soy milk, a banana, and a handful of nuts and dried fruit (skip nuts if allergic).</p></div>
+        <div class="snack-card" data-category="breakfast">
+          <span class="snack-tag">Quick Breakfast &bull; 4 Mins</span>
+          <strong>Eggs on Whole-Grain Toast + Fruit</strong>
+          <p>2 scrambled or fried eggs on whole-wheat toast with a banana or handful of berries for steady morning focus.</p>
+        </div>
+        <div class="snack-card" data-category="breakfast">
+          <span class="snack-tag">Quick Breakfast &bull; 3 Mins</span>
+          <strong>Greek Yogurt Power Bowl</strong>
+          <p>Plain or vanilla Greek yogurt topped with rolled oats, sliced strawberries, and a drizzle of honey or peanut butter.</p>
+        </div>
+        <div class="snack-card" data-category="school">
+          <span class="snack-tag">After-School &bull; 2 Mins</span>
+          <strong>Hummus, Pita &amp; Crunch Plate</strong>
+          <p>Whole-grain pita triangles with hummus, baby carrots, cucumber slices, and a cheese stick.</p>
+        </div>
+        <div class="snack-card" data-category="school">
+          <span class="snack-tag">After-School &bull; 2 Mins</span>
+          <strong>Apple Slices &amp; Nut Butter</strong>
+          <p>Crisp apple wedges paired with peanut or almond butter and a glass of milk or soy milk.</p>
+        </div>
+        <div class="snack-card" data-category="recovery">
+          <span class="snack-tag">Post-Workout &bull; 5 Mins</span>
+          <strong>Chicken or Black Bean Quesadilla</strong>
+          <p>Whole-wheat tortilla warmed with shredded cheese, canned black beans or leftover chicken, and salsa.</p>
+        </div>
+        <div class="snack-card" data-category="recovery">
+          <span class="snack-tag">Post-Workout &bull; 3 Mins</span>
+          <strong>Berry &amp; Banana Smoothie</strong>
+          <p>Blend milk, frozen berries, half a banana, and a spoonful of Greek yogurt or oats for easy recovery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sleep" aria-label="Sleep">
+      <h2>Sleep &amp; Recovery</h2>
+      <p>Teens aged 13–18 should regularly get <strong>8–10 hours</strong> per 24 hours. It supports attention, learning, mood and health.</p>
+      <div class="nutrition-cols">
+        <div class="info-box"><h3>Wind-down</h3><ul><li>Pick a bedtime that leaves at least 8 hours before your alarm.</li><li>Pack your bag and clothes early.</li><li>Put screens away before bed and charge the phone away from your pillow.</li></ul></div>
+        <div class="info-box"><h3>Reset your head</h3><ul><li>Try 5 slow breaths.</li><li>Write down tomorrow's top 3 tasks.</li><li>If stress or poor sleep keeps going, tell a parent, school counselor or doctor.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Teen Growth Reminder & Reset -->
+    <section class="card" id="safety" aria-label="Important Wellness Reminder">
+      <div class="notice-banner">
+        <strong>Important Note for Growing Teenagers</strong>
+        At age 15, your body is still growing. Genetics shape where it stores weight, and no exercise targets one spot. This plan is for strength, energy and health, not dieting. Talk with a parent and doctor before any weight-related plan.
+      </div>
+      <h3>Before you start</h3>
+      <p>Check with a doctor first if you have a heart condition, high blood pressure, seizures, a past cancer treated with chemotherapy, an injury, or any other medical concern. Stop and tell an adult if you feel pain, dizziness, chest pain, faintness or unusual shortness of breath.</p>
+      <h3>Sources</h3>
+      <ul class="sources">
+        <li><a href="https://www.cdc.gov/physical-activity-basics/guidelines/children.html">CDC: Child activity overview</a></li>
+        <li><a href="https://www.healthychildren.org/English/healthy-living/sports/Pages/Strength-Training.aspx">American Academy of Pediatrics: Strength training</a></li>
+        <li><a href="https://aasm.org/advocacy/position-statements/teen-sleep-duration-health-advisory/">American Academy of Sleep Medicine: Teen sleep</a></li>
+        <li><a href="https://www.rch.org.au/kidsinfo/fact_sheets/Nutrition_teens_and_young_people/">Royal Children's Hospital Melbourne: Teen nutrition</a></li>
+        <li><a href="https://www.aboutkidshealth.ca/healthy-eating-for-teens">AboutKidsHealth: Healthy eating for teens</a></li>
+      </ul>
+      <button type="button" class="btn btn-danger" onclick="openResetModal()">Reset All Tracker Progress</button>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">Reset 30-Day Progress?</h2>
+      <p style="color: var(--text-secondary); font-size: 0.92rem;">
+        This will clear all saved days and checked habits from this browser. This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeResetModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="confirmReset()">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 7-day rotating schedule
+    const schedule = [
+  {
+    "tag": "Strength A",
+    "title": "Full-Body Strength A",
+    "standardDuration": "35–45 mins",
+    "standardDesc": "Controlled form comes before more reps.",
+    "steps": [
+      "Warm up 10 min: easy walk or march, arm circles, leg swings, practice squats",
+      "Circuit: Squat, Incline Push-Up, Glute Bridge, Bird Dog. Rest 45–60 sec between moves",
+      "Cool down 10 min: easy walking, then gentle stretches"
+    ],
+    "quickDuration": "About 10 mins",
+    "quickDesc": "A shorter version for packed days (less warm-up than usual, so go gently).",
+    "quickSteps": [
+      "Warm up 3 min: march, arm circles, easy squats",
+      "1 round: Squat, Incline Push-Up, Glute Bridge, Bird Dog",
+      "2 min easy stretching"
+    ]
+  },
+  {
+    "tag": "Cardio",
+    "title": "Brisk Walk, Bike, or Swim",
+    "standardDuration": "30–45 mins",
+    "standardDesc": "Build stamina at a talk-but-not-sing effort.",
+    "steps": [
+      "5 min easy start",
+      "20–35 min steady movement",
+      "5 min easy finish"
+    ],
+    "quickDuration": "10 mins",
+    "quickDesc": "A quick burst still counts.",
+    "quickSteps": [
+      "2 min easy",
+      "6 min brisk",
+      "2 min easy"
+    ]
+  },
+  {
+    "tag": "Strength B",
+    "title": "Full-Body Strength B",
+    "standardDuration": "35–45 mins",
+    "standardDesc": "Controlled form comes before more reps.",
+    "steps": [
+      "Warm up 10 min: easy walk or march, arm circles, leg swings, practice squats",
+      "Circuit: Reverse Lunge, Incline Push-Up, Glute Bridge, Forearm Plank. Rest 45–60 sec between moves",
+      "Cool down 10 min: easy walking, then gentle stretches"
+    ],
+    "quickDuration": "About 10 mins",
+    "quickDesc": "A shorter version for packed days (less warm-up than usual, so go gently).",
+    "quickSteps": [
+      "Warm up 3 min: march, arm circles, easy squats",
+      "1 round: Reverse Lunge, Incline Push-Up, Glute Bridge, Forearm Plank",
+      "2 min easy stretching"
+    ]
+  },
+  {
+    "tag": "Mobility",
+    "title": "Mobility + Easy Movement",
+    "standardDuration": "20–30 mins",
+    "standardDesc": "Loosen up after sitting at a desk.",
+    "steps": [
+      "10–15 min relaxed walk",
+      "Hips, hamstrings, chest, shoulders: 20–30 sec each, twice",
+      "5 slow breaths"
+    ],
+    "quickDuration": "8 mins",
+    "quickDesc": "A short desk reset.",
+    "quickSteps": [
+      "3 min walk",
+      "5 min gentle stretching"
+    ]
+  },
+  {
+    "tag": "Strength C",
+    "title": "Full-Body Strength C",
+    "standardDuration": "35–45 mins",
+    "standardDesc": "Controlled form comes before more reps.",
+    "steps": [
+      "Warm up 10 min: easy walk or march, arm circles, leg swings, practice squats",
+      "Circuit: Squat, Reverse Lunge, Incline Push-Up, Bird Dog, Forearm Plank. Rest 45–60 sec between moves",
+      "Cool down 10 min: easy walking, then gentle stretches"
+    ],
+    "quickDuration": "About 10 mins",
+    "quickDesc": "A shorter version for packed days (less warm-up than usual, so go gently).",
+    "quickSteps": [
+      "Warm up 3 min: march, arm circles, easy squats",
+      "1 round: Squat, Reverse Lunge, Incline Push-Up, Bird Dog, Forearm Plank",
+      "2 min easy stretching"
+    ]
+  },
+  {
+    "tag": "Fun Day",
+    "title": "Sport or Your Choice",
+    "standardDuration": "45–60 mins",
+    "standardDesc": "Basketball, soccer, dancing, hiking, skating: pick what you enjoy.",
+    "steps": [
+      "Warm up 10 min",
+      "Play, with water breaks",
+      "Cool down"
+    ],
+    "quickDuration": "10 mins",
+    "quickDesc": "Three favorite songs, keep moving.",
+    "quickSteps": [
+      "Dance, shoot hoops, or jump rope",
+      "Easy finish"
+    ]
+  },
+  {
+    "tag": "Easy Day",
+    "title": "Recover & Recharge",
+    "standardDuration": "Relaxed",
+    "standardDesc": "No strength training. Gentle movement and good sleep.",
+    "steps": [
+      "Easy walk, bike ride or stretching",
+      "Plan the week’s meals and snacks with family",
+      "Set a bedtime"
+    ],
+    "quickDuration": "Relaxed",
+    "quickDesc": "Keep it light.",
+    "quickSteps": [
+      "Short walk",
+      "Early wind-down"
+    ]
+  }
+];
+
+    const weekNotes = ["Week 1: learn the moves, 1 round.", "Week 2: 1–2 rounds with smooth control.", "Week 3: 2 rounds, add reps only with clean form.", "Week 4+: 2 rounds, up to 3 if comfortable."];
+
+    // Daily wellness & nutrition habits
+    const dailyHabits = [
+      "Ate a balanced breakfast to start the day",
+      "Included fruit or vegetables with meals",
+      "Included a good protein source (eggs, chicken, beans, yogurt, fish)",
+      "Drank water regularly throughout school & home",
+      "Had regular meals and balanced snacks when hungry",
+      "Completed today's movement or rest goal",
+      "Made time for wind-down and restful sleep"
+    ];
+
+    // Application state persisted in localStorage
+    let selectedDay = 0;
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; }
+    }
+    let busyMode = load("wellnessBusyMode", false);
+    let completedDays = load("wellnessDays", {});
+
+    // Initialize UI on load
+    function init() {
+      document.getElementById("busyModeToggle").checked = busyMode;
+      setWorkoutTab(busyMode ? "quick" : "standard");
+      renderCalendar();
+      renderDayDetails();
+      updateStats();
+    }
+
+    // Toggle 10-minute Busy School Day Mode
+    function toggleBusyMode(isEnabled) {
+      busyMode = isEnabled;
+      localStorage.setItem("wellnessBusyMode", JSON.stringify(busyMode));
+      setWorkoutTab(busyMode ? "quick" : "standard");
+      renderDayDetails();
+    }
+
+    // Switch reps badges in the Strength Form Guide between Standard and Busy Day
+    function setWorkoutTab(mode) {
+      const tabStandard = document.getElementById("tabStandard");
+      const tabQuick = document.getElementById("tabQuick");
+      const summary = document.getElementById("circuitSummary");
+      const badges = document.querySelectorAll(".reps-badge");
+
+      if (mode === "quick") {
+        tabQuick.classList.add("active");
+        tabStandard.classList.remove("active");
+        summary.textContent = "Busy Day: 1 round with 30 seconds rest between moves.";
+        badges.forEach(b => b.textContent = b.getAttribute("data-quick"));
+      } else {
+        tabStandard.classList.add("active");
+        tabQuick.classList.remove("active");
+        summary.textContent = "Standard Circuit: Complete 1 to 2 rounds (see the 4-week plan) at a comfortable pace, resting 45–60 seconds between exercises.";
+        badges.forEach(b => b.textContent = b.getAttribute("data-standard"));
+      }
+    }
+
+    // Render 30-day interactive calendar grid
+    function renderCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < 30; i++) {
+        const plan = schedule[i % 7];
+        const isDone = Boolean(completedDays[i] && completedDays[i].saved);
+        const isSelected = i === selectedDay;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-tile" + (isSelected ? " active" : "") + (isDone ? " done" : "");
+        btn.setAttribute("aria-pressed", isSelected);
+        btn.onclick = () => {
+          selectedDay = i;
+          renderCalendar();
+          renderDayDetails();
+        };
+
+        btn.innerHTML = `
+          <div class="day-top">
+            <span class="day-num">Day ${i + 1}</span>
+            <span class="day-check">${isDone ? "✓ Done" : ""}</span>
+          </div>
+          <div class="day-focus">${plan.tag}</div>
+        `;
+
+        grid.appendChild(btn);
+      }
+    }
+
+    // Render details & habit checkboxes for selected day
+    function renderDayDetails() {
+      const plan = schedule[selectedDay % 7];
+      const dayRecord = completedDays[selectedDay] || { habits: [] };
+
+      document.getElementById("dayTitle").textContent = `Day ${selectedDay + 1} — ${plan.tag}`;
+      document.getElementById("dayActivity").textContent = plan.title;
+      document.getElementById("dayDuration").textContent = busyMode ? plan.quickDuration : plan.standardDuration;
+      document.getElementById("dayDescription").textContent = busyMode ? plan.quickDesc : plan.standardDesc;
+
+      const week = Math.min(Math.floor(selectedDay / 7), 3);
+      document.getElementById("weekFocus").textContent = plan.tag.startsWith("Strength") && !busyMode ? weekNotes[week] : "";
+      document.getElementById("daySteps").replaceChildren(...(busyMode ? plan.quickSteps : plan.steps).map(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        return li;
+      }));
+
+      const list = document.getElementById("habitChecklist");
+      list.innerHTML = "";
+
+      dailyHabits.forEach((habitText, idx) => {
+        const isChecked = Array.isArray(dayRecord.habits) && dayRecord.habits.includes(idx);
+
+        const label = document.createElement("label");
+        label.className = "habit-item" + (isChecked ? " checked" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = isChecked;
+        checkbox.onchange = () => {
+          toggleHabit(idx, checkbox.checked);
+          label.classList.toggle("checked", checkbox.checked);
+        };
+
+        const span = document.createElement("span");
+        span.textContent = habitText;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+    }
+
+    // Update individual habit check in memory
+    function toggleHabit(habitIndex, isChecked) {
+      if (!completedDays[selectedDay]) {
+        completedDays[selectedDay] = { habits: [], saved: false };
+      }
+      let current = completedDays[selectedDay].habits || [];
+      if (isChecked && !current.includes(habitIndex)) {
+        current.push(habitIndex);
+      } else if (!isChecked) {
+        current = current.filter(item => item !== habitIndex);
+      }
+      completedDays[selectedDay].habits = current;
+      localStorage.setItem("wellnessDays", JSON.stringify(completedDays));
+    }
+
+    // Persist selected day to localStorage
+    function saveDay() {
+      if (!completedDays[selectedDay]) {
+        completedDays[selectedDay] = { habits: [] };
+      }
+      completedDays[selectedDay].saved = true;
+      localStorage.setItem("wellnessDays", JSON.stringify(completedDays));
+
+      renderCalendar();
+      updateStats();
+
+      const feedback = document.getElementById("saveFeedback");
+      feedback.classList.add("show");
+      clearTimeout(window._saveTimer);
+      window._saveTimer = setTimeout(() => {
+        feedback.classList.remove("show");
+      }, 2400);
+    }
+
+    // Advance to next day
+    function selectNextDay() {
+      if (selectedDay < 29) {
+        selectedDay++;
+        renderCalendar();
+        renderDayDetails();
+      }
+    }
+
+    // Calculate saved days & consecutive streak
+    function updateStats() {
+      let savedCount = 0;
+      for (let i = 0; i < 30; i++) {
+        if (completedDays[i] && completedDays[i].saved) {
+          savedCount++;
+        }
+      }
+
+      // Calculate longest or current consecutive run from latest completed day
+      let currentStreak = 0;
+      let maxStreak = 0;
+      for (let i = 0; i < 30; i++) {
+        if (completedDays[i] && completedDays[i].saved) {
+          currentStreak++;
+          if (currentStreak > maxStreak) maxStreak = currentStreak;
+        } else {
+          currentStreak = 0;
+        }
+      }
+
+      const pct = Math.round((savedCount / 30) * 100);
+      document.getElementById("completedCount").textContent = savedCount;
+      document.getElementById("streakCount").textContent = maxStreak;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressBarWrap").setAttribute("aria-valuenow", savedCount);
+    }
+
+    // Filter 5-minute teen snack cards
+    function filterSnacks(category, clickedBtn) {
+      const buttons = clickedBtn.parentElement.querySelectorAll(".tab-btn");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+
+      const cards = document.querySelectorAll("#snackGrid .snack-card");
+      cards.forEach(card => {
+        if (category === "all" || card.getAttribute("data-category") === category) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    // Custom Modal Reset Handlers
+    function openResetModal() {
+      document.getElementById("resetModal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.remove("open");
+    }
+
+    function confirmReset() {
+      completedDays = {};
+      localStorage.removeItem("wellnessDays");
+      selectedDay = 0;
+      closeResetModal();
+      renderCalendar();
+      renderDayDetails();
+      updateStats();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
