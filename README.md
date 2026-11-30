@@ -26,6 +26,8 @@ There is nothing to install or build.
 | --- | --- |
 | `index.html` | Page content, exercise diagrams and tracker script |
 | `style.css` | Colors, layout, animations and print styles |
+| `favicon.svg` | Browser tab icon |
+| `fitbuddy.png` | iPhone home screen icon |
 
 ## Your data
 
